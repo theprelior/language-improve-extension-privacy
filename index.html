@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<title>Bağlamsal Kelime Asistanı — Gizlilik Politikası</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2430; }
+  h1 { font-size: 1.6em; }
+  h2 { font-size: 1.2em; margin-top: 2em; }
+  .updated { color: #6b7280; font-size: 0.9em; }
+  hr { margin: 3em 0; border: none; border-top: 1px solid #e5e7eb; }
+  code { background: #f1f1f4; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+</style>
+</head>
+<body>
+
+<h1>Bağlamsal Kelime Asistanı — Gizlilik Politikası</h1>
+<p class="updated">Son güncelleme: 4 Aralık 2026</p>
+
+<h2>Eklenti ne yapar?</h2>
+<p>Bu tarayıcı eklentisi, herhangi bir web sayfasında veya PDF'te tıkladığınız bir kelimenin, bulunduğu cümledeki bağlamsal anlamını kendi dilinizde açıklar.</p>
+
+<h2>Hangi veriler, nereye gönderilir?</h2>
+<p>Bir kelimeye tıkladığınızda, yalnızca şu ikisi gönderilir:</p>
+<ul>
+  <li>Tıkladığınız <strong>kelime</strong></li>
+  <li>O kelimenin içinde geçtiği <strong>tek cümle</strong> (sayfanın tamamı değil)</li>
+</ul>
+<p>Bu veri, doğrudan <strong>sizin kendi girdiğiniz Google Gemini API anahtarınızla</strong>, Google'ın Gemini API'sine gönderilir. Eklentinin kendine ait bir sunucusu yoktur; veri bizim aracılığımızdan geçmez, hiçbir üçüncü taraf analitik/izleme servisine gitmez.</p>
+
+<h2>Ne saklanır?</h2>
+<p>Aşağıdakiler yalnızca kendi tarayıcınızda, yerel olarak (<code>chrome.storage.local</code>) saklanır ve hiçbir yere senkronize edilmez:</p>
+<ul>
+  <li>Girdiğiniz Gemini API anahtarı</li>
+  <li>Hedef dil ve model tercihiniz</li>
+  <li>Daha önce sorduğunuz kelime/cümle çiftlerinin cevapları (tekrar API çağrısı yapmamak için basit bir önbellek)</li>
+</ul>
+<p>Bu veriler eklentiyi kaldırdığınızda veya ayarlar sayfasından önbelleği temizlediğinizde silinir.</p>
+
+<h2>İzinler neden isteniyor?</h2>
+<ul>
+  <li><strong>storage</strong> — API anahtarınızı, tercihlerinizi ve önbelleği yerel olarak saklamak için.</li>
+  <li><strong>webNavigation</strong> ve <strong>tabs</strong> — <code>.pdf</code> ile biten sayfaları, tarayıcının kendi PDF görüntüleyicisine eklenti kodu enjekte edilemediği için, eklentinin kendi PDF görüntüleyicisine yönlendirmek için.</li>
+  <li><strong>&lt;all_urls&gt;</strong> (host permission) — eklenti herhangi bir web sayfasında veya PDF'te çalışabilmeli; sayfa içeriğini okumaz veya saklamaz, yalnızca tıkladığınız kelime ve cümleyi işler.</li>
+</ul>
+
+<h2>Üçüncü taraflar</h2>
+<p>Tıklanan kelime ve cümle, Google'ın Gemini API'sine (sizin kendi API anahtarınızla) gönderilir; bu verinin Google tarafından nasıl işlendiği <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google Gemini API Şartları</a>'na tabidir. Eklenti geliştiricisi bu veriyi görmez, toplamaz veya saklamaz.</p>
+
+<h2>İletişim</h2>
+<p>Sorularınız için Chrome Web Store mağaza sayfasındaki geliştirici iletişim bilgilerini kullanabilirsiniz.</p>
+
+<hr />
+
+<h1 id="en">Contextual Word Assistant — Privacy Policy</h1>
+<p class="updated">Last updated: December 4, 2026</p>
+
+<h2>What the extension does</h2>
+<p>This browser extension explains the contextual meaning of a word you click, on any web page or PDF, in your own language.</p>
+
+<h2>What data is sent, and where</h2>
+<p>When you click a word, only two things are sent:</p>
+<ul>
+  <li>The <strong>word</strong> you clicked</li>
+  <li>The <strong>single sentence</strong> it appears in (not the whole page)</li>
+</ul>
+<p>This is sent directly to Google's Gemini API, using <strong>your own Gemini API key</strong>. The extension has no server of its own — your data never passes through us, and is never sent to any third-party analytics or tracking service.</p>
+
+<h2>What is stored</h2>
+<p>The following are stored only locally in your own browser (<code>chrome.storage.local</code>), never synced anywhere:</p>
+<ul>
+  <li>Your Gemini API key</li>
+  <li>Your target-language and model preference</li>
+  <li>Cached answers for word/sentence pairs you've already looked up (so the same lookup doesn't call the API twice)</li>
+</ul>
+<p>This data is removed when you uninstall the extension or clear the cache from its settings page.</p>
+
+<h2>Why each permission is needed</h2>
+<ul>
+  <li><strong>storage</strong> — to store your API key, preferences, and cache locally.</li>
+  <li><strong>webNavigation</strong> and <strong>tabs</strong> — to redirect <code>.pdf</code> pages to the extension's own PDF viewer, since content scripts cannot be injected into the browser's native PDF viewer.</li>
+  <li><strong>&lt;all_urls&gt;</strong> (host permission) — the extension needs to work on any web page or PDF; it does not read or store page content, only the word and sentence you clicked.</li>
+</ul>
+
+<h2>Third parties</h2>
+<p>The clicked word and sentence are sent to Google's Gemini API (using your own API key); Google's handling of that data is governed by the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API Terms</a>. The extension's developer never sees, collects, or stores this data.</p>
+
+<h2>Contact</h2>
+<p>For questions, use the developer contact information listed on the Chrome Web Store listing.</p>
+
+</body>
+</html>
