@@ -16,37 +16,40 @@
 <body>
 
 <h1>Bağlamsal Kelime Asistanı — Gizlilik Politikası</h1>
-<p class="updated">Son güncelleme: 4 Aralık 2026</p>
+<p class="updated">Son güncelleme: 6 Aralık 2026</p>
 
 <h2>Eklenti ne yapar?</h2>
-<p>Bu tarayıcı eklentisi, herhangi bir web sayfasında veya PDF'te tıkladığınız bir kelimenin, bulunduğu cümledeki bağlamsal anlamını kendi dilinizde açıklar.</p>
+<p>Bu tarayıcı eklentisi, herhangi bir web sayfasında veya PDF'te tıkladığınız bir kelimenin, bulunduğu cümledeki bağlamsal anlamını kendi dilinizde açıklar. İki kullanım şekli vardır: <strong>Ücretsiz (Google ile giriş)</strong> ve <strong>Kendi API key'in (gelişmiş)</strong>. Hangisini kullandığınıza göre veri akışı değişir, aşağıda ikisi de ayrı ayrı açıklanmıştır.</p>
 
 <h2>Hangi veriler, nereye gönderilir?</h2>
-<p>Bir kelimeye tıkladığınızda, yalnızca şu ikisi gönderilir:</p>
-<ul>
-  <li>Tıkladığınız <strong>kelime</strong></li>
-  <li>O kelimenin içinde geçtiği <strong>tek cümle</strong> (sayfanın tamamı değil)</li>
-</ul>
-<p>Bu veri, doğrudan <strong>sizin kendi girdiğiniz Google Gemini API anahtarınızla</strong>, Google'ın Gemini API'sine gönderilir. Eklentinin kendine ait bir sunucusu yoktur; veri bizim aracılığımızdan geçmez, hiçbir üçüncü taraf analitik/izleme servisine gitmez.</p>
+<p>Her iki modda da, bir kelimeye tıkladığınızda yalnızca şu ikisi bir sorgu için kullanılır: tıkladığınız <strong>kelime</strong> ve o kelimenin içinde geçtiği <strong>tek cümle</strong> (sayfanın tamamı değil, başka hiçbir sayfa içeriği değil).</p>
+<p><strong>Ücretsiz mod (Google ile giriş):</strong> kelime ve cümle, bizim işlettiğimiz bir arka uç sunucuya (Cloudflare Workers üzerinde barındırılır) gönderilir; sunucu bunu bizim kendi Gemini API anahtarımızla Google'a iletir ve cevabı size döner. <strong>Kelime ve cümle sunucuda kalıcı olarak saklanmaz</strong> — yalnızca o anlık Gemini isteği için kullanılır ve sonrasında tutulmaz.</p>
+<p><strong>Kendi API key'in modu (BYOK):</strong> kelime ve cümle, doğrudan tarayıcınızdan, <strong>sizin kendi girdiğiniz Google Gemini API anahtarınızla</strong>, Google'ın Gemini API'sine gönderilir — bizim sunucumuzdan hiç geçmez.</p>
+<p>Hiçbir modda, hiçbir üçüncü taraf analitik/izleme servisine veri gönderilmez.</p>
+
+<h2>Google ile girişte ne toplanır?</h2>
+<p>Ücretsiz modu seçip Google ile giriş yaptığınızda, sunucumuzda şu bilgiler tutulur: <strong>e-posta adresiniz</strong>, Google hesabınıza ait <strong>benzersiz bir kimlik (uid)</strong>, ve <strong>günlük kaç sorgu yaptığınızı sayan bir sayaç</strong> (ücretsiz günlük kotayı uygulamak için). Tıkladığınız kelimeler/cümleler bu kayda dahil değildir, saklanmaz.</p>
 
 <h2>Ne saklanır?</h2>
 <p>Aşağıdakiler yalnızca kendi tarayıcınızda, yerel olarak (<code>chrome.storage.local</code>) saklanır ve hiçbir yere senkronize edilmez:</p>
 <ul>
-  <li>Girdiğiniz Gemini API anahtarı</li>
-  <li>Hedef dil ve model tercihiniz</li>
-  <li>Daha önce sorduğunuz kelime/cümle çiftlerinin cevapları (tekrar API çağrısı yapmamak için basit bir önbellek)</li>
+  <li>Hangi modu kullandığınız (ücretsiz/BYOK) ve hedef dil/model tercihiniz</li>
+  <li>BYOK modundaysanız: girdiğiniz Gemini API anahtarı</li>
+  <li>Ücretsiz moddaysanız: Google oturumunuzu açık tutan bir oturum belirteci (token) — Google şifreniz bize hiç ulaşmaz, hiç görmeyiz</li>
+  <li>Daha önce sorduğunuz kelime/cümle çiftlerinin cevapları (tekrar sorgu yapmamak için basit bir önbellek)</li>
 </ul>
-<p>Bu veriler eklentiyi kaldırdığınızda veya ayarlar sayfasından önbelleği temizlediğinizde silinir.</p>
+<p>Bu veriler eklentiyi kaldırdığınızda, ayarlar sayfasından çıkış yaptığınızda veya önbelleği temizlediğinizde silinir.</p>
 
 <h2>İzinler neden isteniyor?</h2>
 <ul>
-  <li><strong>storage</strong> — API anahtarınızı, tercihlerinizi ve önbelleği yerel olarak saklamak için.</li>
+  <li><strong>storage</strong> — tercihlerinizi, (varsa) API anahtarınızı, oturum bilginizi ve önbelleği yerel olarak saklamak için.</li>
+  <li><strong>identity</strong> — Google ile giriş akışını (chrome.identity.launchWebAuthFlow) açmak için; bu, sadece siz "Google ile Giriş Yap"a bastığınızda devreye girer.</li>
   <li><strong>webNavigation</strong> ve <strong>tabs</strong> — <code>.pdf</code> ile biten sayfaları, tarayıcının kendi PDF görüntüleyicisine eklenti kodu enjekte edilemediği için, eklentinin kendi PDF görüntüleyicisine yönlendirmek için.</li>
   <li><strong>&lt;all_urls&gt;</strong> (host permission) — eklenti herhangi bir web sayfasında veya PDF'te çalışabilmeli; sayfa içeriğini okumaz veya saklamaz, yalnızca tıkladığınız kelime ve cümleyi işler.</li>
 </ul>
 
 <h2>Üçüncü taraflar</h2>
-<p>Tıklanan kelime ve cümle, Google'ın Gemini API'sine (sizin kendi API anahtarınızla) gönderilir; bu verinin Google tarafından nasıl işlendiği <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google Gemini API Şartları</a>'na tabidir. Eklenti geliştiricisi bu veriyi görmez, toplamaz veya saklamaz.</p>
+<p>Kelime ve cümle, (modunuza göre bizim sunucumuz veya doğrudan tarayıcınız üzerinden) Google'ın Gemini API'sine gönderilir; bu verinin Google tarafından nasıl işlendiği <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google Gemini API Şartları</a>'na tabidir. Google ile giriş, Google'ın kendi OAuth kimlik doğrulama sistemini kullanır. Eklenti geliştiricisi tıkladığınız kelime/cümle içeriğini görmez, toplamaz veya saklamaz.</p>
 
 <h2>İletişim</h2>
 <p>Sorularınız için Chrome Web Store mağaza sayfasındaki geliştirici iletişim bilgilerini kullanabilirsiniz.</p>
@@ -54,37 +57,40 @@
 <hr />
 
 <h1 id="en">Contextual Word Assistant — Privacy Policy</h1>
-<p class="updated">Last updated: December 4, 2026</p>
+<p class="updated">Last updated: December 6, 2026</p>
 
 <h2>What the extension does</h2>
-<p>This browser extension explains the contextual meaning of a word you click, on any web page or PDF, in your own language.</p>
+<p>This browser extension explains the contextual meaning of a word you click, on any web page or PDF, in your own language. It has two modes: <strong>Free (Google Sign-In)</strong> and <strong>Your own API key (advanced)</strong>. Data flow differs between the two, both are described below.</p>
 
 <h2>What data is sent, and where</h2>
-<p>When you click a word, only two things are sent:</p>
-<ul>
-  <li>The <strong>word</strong> you clicked</li>
-  <li>The <strong>single sentence</strong> it appears in (not the whole page)</li>
-</ul>
-<p>This is sent directly to Google's Gemini API, using <strong>your own Gemini API key</strong>. The extension has no server of its own — your data never passes through us, and is never sent to any third-party analytics or tracking service.</p>
+<p>In both modes, clicking a word uses only two things for that single query: the <strong>word</strong> you clicked and the <strong>single sentence</strong> it appears in (not the whole page, no other page content).</p>
+<p><strong>Free mode (Google Sign-In):</strong> the word and sentence are sent to a backend we operate (hosted on Cloudflare Workers), which forwards it to Google's Gemini API using our own API key and returns the answer to you. <strong>The word and sentence are not persisted on our server</strong> — they're used only for that one Gemini request and not retained afterward.</p>
+<p><strong>Your own API key mode (BYOK):</strong> the word and sentence are sent directly from your browser, using <strong>your own Gemini API key</strong>, straight to Google's Gemini API — never through our server.</p>
+<p>In neither mode is any data sent to third-party analytics or tracking services.</p>
+
+<h2>What's collected when you sign in with Google</h2>
+<p>If you choose free mode and sign in with Google, our server stores: your <strong>email address</strong>, a <strong>unique identifier (uid)</strong> tied to your Google account, and a <strong>counter of how many queries you've made today</strong> (to enforce the free daily quota). The words/sentences you look up are not part of this record and are not stored.</p>
 
 <h2>What is stored</h2>
 <p>The following are stored only locally in your own browser (<code>chrome.storage.local</code>), never synced anywhere:</p>
 <ul>
-  <li>Your Gemini API key</li>
-  <li>Your target-language and model preference</li>
-  <li>Cached answers for word/sentence pairs you've already looked up (so the same lookup doesn't call the API twice)</li>
+  <li>Which mode you're using (free/BYOK) and your target-language/model preference</li>
+  <li>If using BYOK: your Gemini API key</li>
+  <li>If using free mode: a session token that keeps you signed in — your Google password never reaches us, we never see it</li>
+  <li>Cached answers for word/sentence pairs you've already looked up (so the same lookup doesn't spend a query twice)</li>
 </ul>
-<p>This data is removed when you uninstall the extension or clear the cache from its settings page.</p>
+<p>This data is removed when you uninstall the extension, sign out from the settings page, or clear the cache.</p>
 
 <h2>Why each permission is needed</h2>
 <ul>
-  <li><strong>storage</strong> — to store your API key, preferences, and cache locally.</li>
+  <li><strong>storage</strong> — to store your preferences, (if applicable) your API key, your session, and the cache locally.</li>
+  <li><strong>identity</strong> — to open the Google Sign-In flow (chrome.identity.launchWebAuthFlow); this only activates when you click "Sign in with Google".</li>
   <li><strong>webNavigation</strong> and <strong>tabs</strong> — to redirect <code>.pdf</code> pages to the extension's own PDF viewer, since content scripts cannot be injected into the browser's native PDF viewer.</li>
   <li><strong>&lt;all_urls&gt;</strong> (host permission) — the extension needs to work on any web page or PDF; it does not read or store page content, only the word and sentence you clicked.</li>
 </ul>
 
 <h2>Third parties</h2>
-<p>The clicked word and sentence are sent to Google's Gemini API (using your own API key); Google's handling of that data is governed by the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API Terms</a>. The extension's developer never sees, collects, or stores this data.</p>
+<p>The word and sentence are sent to Google's Gemini API (either through our server or directly from your browser, depending on your mode); Google's handling of that data is governed by the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API Terms</a>. Google Sign-In uses Google's own OAuth authentication system. The extension's developer never sees, collects, or stores the content of the words/sentences you look up.</p>
 
 <h2>Contact</h2>
 <p>For questions, use the developer contact information listed on the Chrome Web Store listing.</p>
