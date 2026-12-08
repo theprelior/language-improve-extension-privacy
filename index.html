@@ -48,7 +48,7 @@
 <div id="lang-tr">
 
 <h1>Bağlamsal Kelime Asistanı — Gizlilik Politikası</h1>
-<p class="updated">Son güncelleme: 6 Aralık 2026</p>
+<p class="updated">Son güncelleme: 8 Aralık 2026</p>
 
 <h2>Eklenti ne yapar?</h2>
 <p>Bu tarayıcı eklentisi, herhangi bir web sayfasında veya PDF'te tıkladığınız bir kelimenin, bulunduğu cümledeki bağlamsal anlamını kendi dilinizde açıklar. İki kullanım şekli vardır: <strong>Ücretsiz (Google ile giriş)</strong> ve <strong>Kendi API key'in (gelişmiş)</strong>. Hangisini kullandığınıza göre veri akışı değişir, aşağıda ikisi de ayrı ayrı açıklanmıştır.</p>
@@ -76,7 +76,7 @@
 <ul>
   <li><strong>storage</strong> — tercihlerinizi, (varsa) API anahtarınızı, oturum bilginizi ve önbelleği yerel olarak saklamak için.</li>
   <li><strong>identity</strong> — Google ile giriş akışını (chrome.identity.launchWebAuthFlow) açmak için; bu, sadece siz "Google ile Giriş Yap"a bastığınızda devreye girer.</li>
-  <li><strong>webNavigation</strong> ve <strong>tabs</strong> — <code>.pdf</code> ile biten sayfaları, tarayıcının kendi PDF görüntüleyicisine eklenti kodu enjekte edilemediği için, eklentinin kendi PDF görüntüleyicisine yönlendirmek için.</li>
+  <li><strong>webNavigation</strong> — <code>.pdf</code> ile biten sayfaları, tarayıcının kendi PDF görüntüleyicisine eklenti kodu enjekte edilemediği için, eklentinin kendi PDF görüntüleyicisine yönlendirmek için.</li>
   <li><strong>&lt;all_urls&gt;</strong> (host permission) — eklenti herhangi bir web sayfasında veya PDF'te çalışabilmeli; sayfa içeriğini okumaz veya saklamaz, yalnızca tıkladığınız kelime ve cümleyi işler.</li>
 </ul>
 
@@ -91,7 +91,7 @@
 <div id="lang-en" style="display:none">
 
 <h1>Contextual Word Assistant — Privacy Policy</h1>
-<p class="updated">Last updated: December 6, 2026</p>
+<p class="updated">Last updated: December 8, 2026</p>
 
 <h2>What the extension does</h2>
 <p>This browser extension explains the contextual meaning of a word you click, on any web page or PDF, in your own language. It has two modes: <strong>Free (Google Sign-In)</strong> and <strong>Your own API key (advanced)</strong>. Data flow differs between the two, both are described below.</p>
@@ -119,7 +119,7 @@
 <ul>
   <li><strong>storage</strong> — to store your preferences, (if applicable) your API key, your session, and the cache locally.</li>
   <li><strong>identity</strong> — to open the Google Sign-In flow (chrome.identity.launchWebAuthFlow); this only activates when you click "Sign in with Google".</li>
-  <li><strong>webNavigation</strong> and <strong>tabs</strong> — to redirect <code>.pdf</code> pages to the extension's own PDF viewer, since content scripts cannot be injected into the browser's native PDF viewer.</li>
+  <li><strong>webNavigation</strong> — to redirect <code>.pdf</code> pages to the extension's own PDF viewer, since content scripts cannot be injected into the browser's native PDF viewer.</li>
   <li><strong>&lt;all_urls&gt;</strong> (host permission) — the extension needs to work on any web page or PDF; it does not read or store page content, only the word and sentence you clicked.</li>
 </ul>
 
